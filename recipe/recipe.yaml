@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.17.3"
+
+package:
+  name: json5
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/j/json5/json5-${{ version }}.tar.gz
+  sha256: 8d0278ad34ebaa9c3af76d9519274811830224a2d1cd5af156dbd067f461b8a4
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - json5
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://pypi.org/project/json5/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: A Python implementation of the JSON5 data format.
+  description: |
+    A Python implementation of the JSON5 data format.
+  repository: https://github.com/dpranke/pyjson5
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - ian-r-rose
